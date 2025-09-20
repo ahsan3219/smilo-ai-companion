@@ -79,9 +79,22 @@ def main():
     print("=" * 50)
     
     try:
-        # Launch Streamlit
+        # Launch Streamlit with automatic port selection
+        import socket
+        
+        def find_free_port():
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.bind(('', 0))
+                s.listen(1)
+                port = s.getsockname()[1]
+            return port
+        
+        port = find_free_port()
+        print(f"🌐 Starting Smilo on port {port}")
+        
         subprocess.run([
             sys.executable, "-m", "streamlit", "run", "app.py",
+            "--server.port", str(port),
             "--theme.base", "light",
             "--theme.primaryColor", "#667eea",
             "--theme.backgroundColor", "#ffffff",

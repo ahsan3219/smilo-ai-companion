@@ -1,9 +1,17 @@
 import streamlit as st
 from groq import Groq
-import google.generativeai as genai
 from config import GROQ_API_KEY, GEMINI_API_KEY
 import json
 from typing import Dict, List, Optional
+
+# Import Gemini with error handling
+try:
+    import google.generativeai as genai
+    GEMINI_AVAILABLE = True
+except ImportError:
+    # Gemini not available - app will work with Groq only
+    genai = None
+    GEMINI_AVAILABLE = False
 
 class LLMManager:
     """Manages interactions with Groq and Gemini AI models"""
@@ -19,7 +27,7 @@ class LLMManager:
             if GROQ_API_KEY:
                 self.groq_client = Groq(api_key=GROQ_API_KEY)
             
-            if GEMINI_API_KEY:
+            if GEMINI_API_KEY and GEMINI_AVAILABLE and genai:
                 genai.configure(api_key=GEMINI_API_KEY)
                 self.gemini_model = genai.GenerativeModel('gemini-pro')
         except Exception as e:
@@ -44,6 +52,9 @@ class LLMManager:
     def chat_with_gemini(self, prompt: str) -> str:
         """Send prompt to Gemini"""
         try:
+            if not GEMINI_AVAILABLE or not genai:
+                return "Gemini AI is not available. Please check your installation."
+            
             if not self.gemini_model:
                 return "Gemini client not initialized. Please check your API key."
             

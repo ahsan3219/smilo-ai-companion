@@ -79,6 +79,24 @@ Smilo is a next-generation AI life assistant built on Solana and Coral Protocol 
 5. **Open your browser**
    Navigate to `http://localhost:8501` and start your Smilo journey!
 
+### 🚀 Quick Start (Alternative Methods)
+
+**Option 1: Easy Launcher**
+```bash
+python run_smilo.py
+```
+
+**Option 2: Windows Batch File**
+```bash
+run_smilo.bat
+```
+
+**Option 3: Test First**
+```bash
+python test_app.py  # Verify everything works
+streamlit run app.py
+```
+
 ## 🎮 Demo Mode
 
 Don't have API keys? No problem! Smilo includes a demo mode with limited AI functionality so you can explore the interface and features.
@@ -178,10 +196,44 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - **Streamlit** for the amazing web framework
 - **Open Source Community** for TTS/STT libraries
 
+## 🔧 Troubleshooting
+
+### Common Issues
+
+**Import Errors:**
+```bash
+# If you get import errors, try:
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Google Generative AI Issues:**
+- The app works without Gemini AI
+- Demo mode provides full functionality
+- Only Groq API is required for AI features
+
+**Voice Features Not Working:**
+- Voice features are optional
+- Install additional packages if needed:
+```bash
+pip install speechrecognition pyttsx3 gtts pygame pyaudio
+```
+
+**Port Already in Use:**
+```bash
+streamlit run app.py --server.port 8502
+```
+
+### Test Your Installation
+```bash
+python test_app.py
+```
+
 ## 📞 Support
 
 Having issues? Need help?
 - Check the [Issues](../../issues) page
+- Run `python test_app.py` to diagnose problems
 - Join our community discussions
 - Contact the development team
 

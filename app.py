@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 import plotly.express as px
 import plotly.graph_objects as go
 from streamlit_option_menu import option_menu
+from typing import Dict, List
 
 # Import configuration and agents
 from config import APP_TITLE, APP_ICON, TAGLINE, AGENTS
@@ -11,9 +12,19 @@ from agents.personal_task_agent import PersonalTaskAgent
 from agents.emotional_support_agent import EmotionalSupportAgent
 from agents.action_agent import ActionAgent
 from agents.agent_marketplace import AgentMarketplace
-from utils.llm_clients import llm_manager
-from utils.voice_utils import voice_manager
 from demo_data import load_demo_data, is_demo_data_loaded
+from demo_mode import demo_llm_manager
+
+# Try to import real utilities, fall back to demo mode if not available
+try:
+    from utils.llm_clients import llm_manager
+    from utils.voice_utils import voice_manager
+    REAL_UTILITIES_AVAILABLE = True
+except ImportError as e:
+    st.warning(f"Some utilities not available, using demo mode: {e}")
+    llm_manager = demo_llm_manager
+    voice_manager = None
+    REAL_UTILITIES_AVAILABLE = False
 
 # Page configuration
 st.set_page_config(
